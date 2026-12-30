@@ -7,9 +7,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends procps \
     && rm -rf /var/lib/apt/lists/*
 
-# The wheel is built from cell-explorer-py commit 7f349cc (packages/cell2zarr).
+# The wheel is built from cell-explorer-py commit a76f35f (packages/cell2zarr).
 # --no-deps leaves out its dashboard and scanpy, which converting does not use.
-COPY requirements.txt cell2zarr-0.5.0-py3-none-any.whl /tmp/
+COPY requirements.txt cell2zarr-0.5.0+ga76f35f-py3-none-any.whl /tmp/
 RUN pip install --no-cache-dir -r /tmp/requirements.txt \
-    && pip install --no-cache-dir --no-deps /tmp/cell2zarr-0.5.0-py3-none-any.whl \
+    && pip install --no-cache-dir --no-deps /tmp/cell2zarr-0.5.0+ga76f35f-py3-none-any.whl \
     && rm /tmp/requirements.txt /tmp/*.whl
