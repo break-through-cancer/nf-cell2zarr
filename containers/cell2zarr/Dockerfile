@@ -1,5 +1,7 @@
 FROM python:3.12-slim
 
+LABEL org.opencontainers.image.source=https://github.com/break-through-cancer/nf-cell2zarr
+
 # Nextflow shells out to `ps` for task metrics; slim images do not ship procps.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends procps \
