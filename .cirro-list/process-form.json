@@ -1,0 +1,16 @@
+{
+  "ui": {
+    "datasets": { "ui:widget": "textarea", "ui:options": { "rows": 12 } }
+  },
+  "form": {
+    "type": "object",
+    "required": ["datasets"],
+    "properties": {
+      "datasets": {
+        "type": "string",
+        "title": "Datasets",
+        "description": "CSV with the columns name, h5ad, atomic_axes, coarse, sha256. h5ad is a file name in the input datasets, or a URL. The last three may be blank; without atomic_axes no grouping tables are built."
+      }
+    }
+  }
+}

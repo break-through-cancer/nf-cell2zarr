@@ -1,0 +1,13 @@
+# What cell2zarr's convert, verify and build-strata need, at the versions it is tested with.
+anndata==0.13.4
+click==8.1.8
+click-default-group==1.2.4
+h5py==3.16.0
+numcodecs==0.16.5
+numpy==2.4.3
+pandas==3.0.6
+pydantic==2.12.5
+pyyaml==6.0.3
+scipy==1.17.1
+zarr==3.4.0
+zarrs==0.2.2

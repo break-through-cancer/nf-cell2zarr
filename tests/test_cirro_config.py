@@ -103,3 +103,23 @@ def test_image_names_pass_the_aws_batch_validator(name):
 @pytest.mark.parametrize("name", ["container", "prepare_container"])
 def test_images_are_pinned_by_digest(name):
     assert re.search(r"@sha256:[a-f0-9]{64}$", _config_images()[name])
+
+
+# --- The dataset-list pipeline, registered in Cirro with folder .cirro-list ---
+
+LIST = ROOT / ".cirro-list"
+
+
+def test_list_form_and_mapping_agree():
+    form = json.loads((LIST / "process-form.json").read_text())["form"]
+    mapping = json.loads((LIST / "process-input.json").read_text())
+    assert mapping.pop("outdir") == "$.dataset.dataPath"
+    fields = {f"$.dataset.params.{'.'.join(p)}" for p in _form_paths(form) if len(p) == 1}
+    assert set(mapping.values()) == fields
+
+
+def test_list_image_is_pinned_and_passes_the_aws_batch_validator():
+    text = (ROOT / "nextflow.config").read_text()
+    image = re.search(r"^\s*cell2zarr_container\s*=\s*'([^']+)'", text, re.M).group(1)
+    assert AWS_BATCH_IMAGE.match(image), image
+    assert re.search(r"@sha256:[a-f0-9]{64}$", image)

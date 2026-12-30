@@ -1,0 +1,4 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "datasets": "$.dataset.params.datasets"
+}

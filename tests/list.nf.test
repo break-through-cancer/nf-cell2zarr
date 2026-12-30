@@ -1,0 +1,39 @@
+nextflow_workflow {
+
+    name "Test the dataset-list pipeline"
+    script "convert_list.nf"
+    workflow "CONVERT_LIST"
+
+    test("each dataset gets its own folder tasks, sidecars only where axes are given") {
+        tag "stub"
+        options "-stub"
+        when { params { datasets = "${projectDir}/tests/data/list.csv" } }
+        then {
+            assert workflow.success
+            def names = workflow.trace.tasks().collect { it.name }
+            assert names.findAll { it.contains('CONVERT_STORE') }.size() == 2
+            assert names.findAll { it.contains('STRATA_SIDECAR') }.size() == 1
+            assert names.any { it.contains('STRATA_SIDECAR') && it.contains('(with-axes)') }
+        }
+    }
+
+    test("two rows with the same name are refused") {
+        tag "stub"
+        options "-stub"
+        when { params { datasets = "${projectDir}/tests/data/list_twice.csv" } }
+        then {
+            assert workflow.failed
+            assert (workflow.stdout + workflow.stderr + [workflow.errorReport ?: '']).any { it.contains('listed more than once: tiny') }
+        }
+    }
+
+    test("a name that is not a plain folder name is refused") {
+        tag "stub"
+        options "-stub"
+        when { params { datasets = "${projectDir}/tests/data/list_bad_name.csv" } }
+        then {
+            assert workflow.failed
+            assert (workflow.stdout + workflow.stderr + [workflow.errorReport ?: '']).any { it.contains("not a usable name: '../tiny'") }
+        }
+    }
+}

@@ -37,6 +37,7 @@ def main() -> None:
         {
             "cell_type": pd.Categorical(["A", "B", "C", "D"] * (N_OBS // 4)),
             "treatment": pd.Categorical(["ctrl", "drug"] * (N_OBS // 2)),
+            "Sample Type": pd.Categorical(["tumor", "tumor", "normal", "normal"] * (N_OBS // 4)),
             "n_counts": rng.integers(100, 10000, N_OBS).astype(np.float32),
         },
         index=INDEX([f"cell_{i}" for i in range(N_OBS)]),
@@ -58,6 +59,12 @@ def main() -> None:
     out = Path(__file__).parent / "tiny.h5ad"
     adata.write_h5ad(out)
     print(f"wrote {out} ({out.stat().st_size} bytes)")
+
+    # The same data under a name with a space, for the dataset-list pipeline.
+    spaced = out.with_name("tiny merge.h5ad")
+    adata.uns["method"] = "fixture with a space in its name"
+    adata.write_h5ad(spaced)
+    print(f"wrote {spaced} ({spaced.stat().st_size} bytes)")
 
     make_merge_fixture()
 
