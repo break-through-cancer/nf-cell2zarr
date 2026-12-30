@@ -2,7 +2,6 @@ name: Publish cell2zarr image
 
 on:
   push:
-    branches: [main]
     paths:
       - "containers/cell2zarr/**"
   workflow_dispatch:

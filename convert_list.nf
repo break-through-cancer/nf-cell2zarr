@@ -29,10 +29,11 @@ workflow CONVERT_LIST {
     }
 
     ch_datasets = Channel.fromList(rows).map { row ->
-        def meta = [id: row.name, atomic_axes: row.atomic_axes, coarse: row.coarse, sha256: row.sha256]
         // A bare file name means a file next to the list.
-        def h5ad = row.h5ad =~ '^/|://' ? row.h5ad : list.resolveSibling(row.h5ad)
-        tuple(meta, file(h5ad, checkIfExists: true))
+        def h5ad = file(row.h5ad =~ '^/|://' ? row.h5ad : list.resolveSibling(row.h5ad), checkIfExists: true)
+        def meta = [id: row.name, atomic_axes: row.atomic_axes, coarse: row.coarse, sha256: row.sha256,
+                    large: h5ad.size() > 5e9]
+        tuple(meta, h5ad)
     }
 
     CONVERT_STORE(ch_datasets)

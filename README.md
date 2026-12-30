@@ -46,6 +46,30 @@ emulation — fine for tests, and irrelevant on AWS Batch.
 
 Defaults match the shipped SPECTRUM store.
 
+## Many datasets in one run
+
+`convert_list.nf` converts every dataset in a CSV with cell2zarr 0.5, which copies all
+layers and raw counts itself and fails unless the store matches its source:
+
+```bash
+nextflow run convert_list.nf -profile docker --datasets datasets.csv --outdir results
+```
+
+| Column | |
+|---|---|
+| `name` | Dataset name; also the name of its folder. |
+| `h5ad` | A path, a URL, or the name of a file next to the CSV. |
+| `atomic_axes` | Comma-separated obs columns for the strata sidecar. Blank: no sidecar. |
+| `coarse` | Semicolon-separated coarse tables, e.g. `cell_type;cell_type,treatment`. |
+| `sha256` | Checksum of the h5ad, checked during conversion. May be blank. |
+
+Each dataset gets one folder: `<name>/<name>.zarr`, `<name>/<name>-strata.zarr` and the
+h5ad under its own name. A dataset that fails does not stop the others, but the run ends
+as failed. On Cirro this is a separate pipeline: entry point `convert_list.nf`, settings
+folder `.cirro-list`.
+
+The image is built from `containers/cell2zarr` by `.github/workflows/cell2zarr-image.yml`.
+
 ## Testing
 
 ```bash
