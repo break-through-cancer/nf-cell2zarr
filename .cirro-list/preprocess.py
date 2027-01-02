@@ -9,7 +9,7 @@ paths, for convert_list.nf to read.
 import csv
 import io
 
-COLUMNS = ["name", "h5ad", "atomic_axes", "coarse", "sha256"]
+COLUMNS = ["name", "h5ad", "atomic_axes", "coarse", "sha256", "gene_ids"]
 
 
 def run(ds):

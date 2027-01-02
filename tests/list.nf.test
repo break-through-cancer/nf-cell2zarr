@@ -4,16 +4,18 @@ nextflow_workflow {
     script "convert_list.nf"
     workflow "CONVERT_LIST"
 
-    test("each dataset gets its own folder tasks, sidecars only where axes are given") {
+    test("each dataset gets its own folder tasks, sidecars and fingerprints only where asked for") {
         tag "stub"
         options "-stub"
         when { params { datasets = "${projectDir}/tests/data/list.csv" } }
         then {
             assert workflow.success
             def names = workflow.trace.tasks().collect { it.name }
-            assert names.findAll { it.contains('CONVERT_STORE') }.size() == 2
+            assert names.findAll { it.contains('CONVERT_STORE') }.size() == 3
             assert names.findAll { it.contains('STRATA_SIDECAR') }.size() == 1
             assert names.any { it.contains('STRATA_SIDECAR') && it.contains('(with-axes)') }
+            assert names.findAll { it.contains('FINGERPRINTS') }.size() == 1
+            assert names.any { it.contains('FINGERPRINTS') && it.contains('(human)') }
         }
     }
 

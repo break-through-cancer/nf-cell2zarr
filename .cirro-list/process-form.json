@@ -9,7 +9,7 @@
       "datasets": {
         "type": "string",
         "title": "Datasets",
-        "description": "CSV with the columns name, h5ad, atomic_axes, coarse, sha256. h5ad is a file name in the input datasets, or a URL. The last three may be blank; without atomic_axes no grouping tables are built."
+        "description": "CSV with the columns name, h5ad, atomic_axes, coarse, sha256, gene_ids. h5ad is a file name in the input datasets, or a URL. The last four may be blank; without atomic_axes no grouping tables are built, without gene_ids no fingerprints. gene_ids says where the Ensembl IDs are: index, or the name of a gene column (human datasets only)."
       }
     }
   }

@@ -62,9 +62,10 @@ nextflow run convert_list.nf -profile docker --datasets datasets.csv --outdir re
 | `atomic_axes` | Comma-separated obs columns for the strata sidecar. Blank: no sidecar. |
 | `coarse` | Semicolon-separated coarse tables, e.g. `cell_type;cell_type,treatment`. |
 | `sha256` | Checksum of the h5ad, checked during conversion. May be blank. |
+| `gene_ids` | Where the Ensembl IDs are, for the fingerprints (human datasets only): `index`, or the name of a gene column. Blank: no fingerprints. |
 
-Each dataset gets one folder: `<name>/<name>.zarr`, `<name>/<name>-strata.zarr` and the
-h5ad under its own name. A dataset that fails does not stop the others, but the run ends
+Each dataset gets one folder: `<name>/<name>.zarr`, `<name>/<name>-strata.zarr`,
+`<name>/<name>.fingerprints.zarr` and the h5ad under its own name. A dataset that fails does not stop the others, but the run ends
 as failed. On Cirro this is a separate pipeline: entry point `convert_list.nf`, settings
 folder `.cirro-list`.
 

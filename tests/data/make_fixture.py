@@ -66,7 +66,26 @@ def main() -> None:
     adata.write_h5ad(spaced)
     print(f"wrote {spaced} ({spaced.stat().st_size} bytes)")
 
+    make_human_fixture()
     make_merge_fixture()
+
+
+def make_human_fixture() -> None:
+    """Raw counts of real human genes, their Ensembl IDs in a column: what fingerprints need.
+
+    human_gene_ids.txt holds 600 of the genes in cell2zarr's list human-v1.
+    """
+    here = Path(__file__).parent
+    ids = (here / "human_gene_ids.txt").read_text().split()
+    rng = np.random.default_rng(1)
+    X = sparse.csr_matrix(rng.poisson(0.3, (N_OBS, len(ids))).astype(np.float32))
+    obs = pd.DataFrame(index=INDEX([f"cell_{i}" for i in range(N_OBS)]))
+    var = pd.DataFrame({"ensembl": ids}, index=INDEX([f"gene_{i}" for i in range(len(ids))]))
+    adata = ad.AnnData(X=X, obs=obs, var=var)
+    adata.obsm["X_umap"] = rng.standard_normal((N_OBS, 2)).astype(np.float32)
+    out = here / "tiny_human.h5ad"
+    adata.write_h5ad(out)
+    print(f"wrote {out} ({out.stat().st_size} bytes)")
 
 
 def make_merge_fixture() -> None:

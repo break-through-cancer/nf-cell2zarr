@@ -1,3 +1,4 @@
-name,h5ad,atomic_axes,coarse,sha256
-with-axes,tiny.h5ad,"cell_type,Sample Type","cell_type;cell_type,Sample Type",
-no-axes,tiny merge.h5ad,,,
+name,h5ad,atomic_axes,coarse,sha256,gene_ids
+with-axes,tiny.h5ad,"cell_type,Sample Type","cell_type;cell_type,Sample Type",,
+no-axes,tiny merge.h5ad,,,,
+human,tiny_human.h5ad,,,,ensembl
